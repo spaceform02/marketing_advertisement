@@ -24,9 +24,8 @@
 - [11. Environment — Dev vs Prod](#11-environment--dev-vs-prod)
 - [12. CI/CD — GitHub Actions + Docker](#12-cicd--github-actions--docker)
 - [13. How to Reproduce (Setup)](#13-how-to-reproduce-setup)
-- [14. Power BI](#14-power-bi)
-- [15. Security & Secrets](#15-security--secrets)
-- [16. Repo Structure](#16-repo-structure)
+- [14. Security & Secrets](#15-security--secrets)
+- [15. Repo Structure](#16-repo-structure)
 - [17. Future Improvements](#17-future-improvements)
 
 ---
@@ -253,3 +252,42 @@ GitHub Actions automates validation on pull requests and deployment on pushes to
   * Runs under a dedicated non-root user (`babatunde`) inside `/app` for container security best practices.
   * Installs locked Python dependencies (`uv sync --frozen --no-dev` from `pyproject.toml` and `uv.lock`) and pre-installs dbt packages (`uv run dbt deps`) at image build time so Airflow `DockerOperator` tasks start quickly without downloading packages at runtime.
 * **Airflow Runtime (`Dockerfile.airflow` & `docker-compose.yaml`):** Extends `apache/airflow:3.4.0` with `apache-airflow-providers-airbyte` and `apache-airflow-providers-docker` pre-installed to orchestrate Airbyte syncs and containerized dbt runs.
+
+---
+
+## 15.
+.
+├── .github/
+│   └── workflows/
+│       ├── dbt_ci.yml              # Pull request CI validation (--target ci)
+│       └── dbt_prod.yml            # Production deployment on push to main (--target production)
+├── airflow/
+│   ├── config/
+│   │   └── airflow.cfg             # Airflow runtime configuration
+│   └── dags/
+│       └── project_dag.py          # Weekly DAG (AirbyteTriggerSyncOperator + DockerOperator)
+├── marketing_analytics_dbt/
+│   ├── analyses/                   # Ad-hoc analytical queries
+│   ├── edr_target/                 # Elementary observability outputs & HTML report
+│   ├── macros/
+│   │   └── generate_schema_name.sql # Custom schema routing across dev/ci/prod
+│   ├── models/
+│   │   ├── staging/
+│   │   │   ├── facebook/           # Facebook source & staging views + YAML tests
+│   │   │   └── snapchat/           # Snapchat source & staging views + YAML tests
+│   │   ├── intermediate/
+│   │   │   ├── facebook/           # Facebook deduplicated stats & enriched dimensions
+│   │   │   └── snapchat/           # Snapchat deduplicated stats, country mapping & enriched dims
+│   │   └── marts/                  # Incremental ads performance fact & campaign/platform marts
+│   ├── seeds/                      # Static reference data
+│   ├── snapshots/                  # SCD Type-2 snapshot definitions
+│   ├── tests/                      # Custom singular data tests
+│   ├── Dockerfile.dbt              # Python 3.11 + uv non-root dbt container image
+│   ├── dbt_project.yml             # Layer schemas, materializations & project config
+│   ├── packages.yml                # elementary-data/elementary & dbt-labs/dbt_utils
+│   ├── package-lock.yml            # Pinned dbt package versions
+│   ├── pyproject.toml              # Python project & dbt-databricks dependencies
+│   └── uv.lock                     # Locked Python dependency tree
+├── .gitignore                      # Excludes .env files, secrets, target/logs & caches
+├── Dockerfile.airflow              # Airflow 3.4.0 image with Airbyte & Docker providers
+└── docker-compose.yaml             # Local Airflow multi-container orchestration stack
