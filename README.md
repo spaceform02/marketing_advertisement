@@ -24,9 +24,8 @@
 - [11. Environment — Dev vs Prod](#11-environment--dev-vs-prod)
 - [12. CI/CD — GitHub Actions + Docker](#12-cicd--github-actions--docker)
 - [13. How to Reproduce (Setup)](#13-how-to-reproduce-setup)
-- [14. Security & Secrets](#15-security--secrets)
-- [15. Repo Structure](#16-repo-structure)
-- [17. Future Improvements](#17-future-improvements)
+- [14. Security & Secrets](#14-security--secrets)
+- [15. Repository Structure](#15-repository-structure)
 
 ---
 
@@ -70,6 +69,45 @@ Specifically, the unified data model enables both technical and non-technical us
 ---
 
 ## 4. Data Architecture
+
+```text
+┌────────────────────────────────────────────────────────────────────────────┐
+│                           APACHE AIRFLOW (Orchestrator)                    │
+│                                                                            │
+│  ┌──────────────────┐  Airbyte Operator   ┌────────────────────────────────┐ │
+│  │  Google Drive    │───(Triggers Sync)──►│            AIRBYTE             │ │
+│  │  (Excel Exports) │                   │  Extracts & loads to Lakehouse │ │
+│  └────────┬─────────┘                   └────────────────┬───────────────┘ │
+│           │                                              │                 │
+│           │                                      (Writes Raw Data)         │
+│           │                                              ▼                 │
+│           │                               ┌──────────────────────────────┐ │
+│           │                               │          DATABRICKS          │ │
+│           │                               │                              │ │
+│  ┌────────▼─────────┐                     │  ┌──────┐    dbt     ┌─────┐ │ │
+│  │  DockerOperator  │───(Executes SQL)───►│  │ Raw  │───────────►│ stg │ │ │
+│  │  (dbt Container) │                     │  └──────┘  (Compute)   └──┬──┘ │ │
+│  └──────────────────┘                     │                           ▼    │ │
+│                                           │                     ┌─────┐  │ │
+│                                           │                     │ int │  │ │
+│                                           │                     └──┬──┘  │ │
+│                                           │                        ▼     │ │
+│                                           │                     ┌──────┐ │ │
+│                                           │                     │ mart │ │ │
+│                                           │                     └───┬──┘ │ │
+│                                           └─────────────────────────┼────┘ │
+└─────────────────────────────────────────────────────────────────────┼──────┘
+                                                                      │
+                                                                      ▼
+                                                       ┌────────────────────────────┐
+                                                       │ Power BI, SQL & AI Agents  │
+                                                       └────────────────────────────┘
+```
+
+### Architectural Notes & Design Decisions
+* **Orchestration via Airflow:** Apache Airflow coordinates the end-to-end pipeline—using an **Airbyte operator** (`AirbyteTriggerSyncOperator` + `AirbyteJobSensor`) to trigger and monitor ingestion of Google Drive Excel exports into Databricks (`Raw`), and a **`DockerOperator`** to run containerized **dbt** transformations (`stg` → `intermediate` → `mart`).
+* **Where dbt Runs vs. Where Docker Runs:** **Docker** containerizes the Airflow and dbt execution environments, while **dbt** compiles SQL and executes transformations against **Databricks** SQL/compute resources—reading from `Raw` and materializing `stg`, `intermediate`, and `mart` models inside Databricks.
+* **Serving Layer (`mart`):** Curated tables and marts in `mart` serve as the single consumption layer for **Power BI**, Databricks SQL queries, analytics workflows, and AI analytics agents.
 
 ---
 
@@ -329,3 +367,44 @@ GitHub Actions automates validation on pull requests and deployment on pushes to
   * **Production (`dbt_prod.yml`):** Authenticates via Databricks Service Principal OAuth credentials (`DATABRICKS_CLIENT_ID` / `DATABRICKS_CLIENT_SECRET`) stored as GitHub Actions secrets (`PROD_CLIENT_ID` / `PROD_CLIENT_SECRET`), eliminating reliance on personal user tokens in production.
 * **Runtime Secret Injection in Airflow:** `airflow/dags/project_dag.py` dynamically filters `os.environ` (`DATABRICKS_*`) and passes credentials into `DockerOperator` containers at runtime rather than hardcoding secrets in DAG files or Docker images.
 * **Least-Privilege Container Execution:** `Dockerfile.dbt` switches to a dedicated non-root user (`babatunde`) instead of running dbt workloads as `root`.
+
+
+## 15. Repository Structure
+
+```text
+.
+├── .github/
+│   └── workflows/
+│       ├── dbt_ci.yml               # Pull request CI validation (--target ci)
+│       └── dbt_prod.yml             # Production deployment on push to main (--target production)
+├── airflow/
+│   ├── config/
+│   │   └── airflow.cfg              # Airflow runtime configuration
+│   └── dags/
+│       └── project_dag.py           # Weekly DAG (AirbyteTriggerSyncOperator + DockerOperator)
+├── marketing_analytics_dbt/
+│   ├── analyses/                    # Ad-hoc analytical queries
+│   ├── edr_target/                  # Elementary observability outputs & HTML report
+│   ├── macros/
+│   │   └── generate_schema_name.sql # Custom schema routing across dev/ci/prod
+│   ├── models/
+│   │   ├── staging/
+│   │   │   ├── facebook/            # Facebook source & staging views + YAML tests
+│   │   │   └── snapchat/            # Snapchat source & staging views + YAML tests
+│   │   ├── intermediate/
+│   │   │   ├── facebook/           # Facebook deduplicated stats & enriched dimensions
+│   │   │   └── snapchat/            # Snapchat deduplicated stats, country mapping & enriched dims
+│   │   └── marts/                   # Incremental ads performance fact & campaign/platform marts
+│   ├── seeds/                       # Static reference data
+│   ├── snapshots/                   # SCD Type-2 snapshot definitions
+│   ├── tests/                       # Custom singular data tests
+│   ├── Dockerfile.dbt               # Python 3.11 + uv non-root dbt container image
+│   ├── dbt_project.yml              # Layer schemas, materializations & project config
+│   ├── packages.yml                 # elementary-data/elementary & dbt-labs/dbt_utils
+│   ├── package-lock.yml             # Pinned dbt package versions
+│   ├── pyproject.toml               # Python project & dbt-databricks dependencies
+│   └── uv.lock                      # Locked Python dependency tree
+├── .gitignore                       # Excludes .env files, secrets, target/logs & caches
+├── Dockerfile.airflow               # Airflow 3.4.0 image with Airbyte & Docker providers
+└── docker-compose.yaml              # Local Airflow multi-container orchestration stack
+```
