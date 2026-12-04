@@ -229,7 +229,7 @@ The platform uses isolated Databricks catalogs, schemas, and dbt targets across 
 
 ## 12. CI/CD — GitHub Actions + Docker
 
-GitHub Actions automates validation on pull requests and deployment on pushes to `main` inside `marketing_analytics_dbt`, using Python `3.11` and `uv` alongside containerized runtimes (`Dockerfile.airflow` and `marketing_analytics_dbt/Dockerfile.dbt`).
+GitHub Actions automates validation on pull requests and deployment on pushes to `main` inside `marketing_analytics_dbt`, while Docker images package isolated, reproducible runtimes for both Airflow and dbt.
 
 ### Continuous Integration (`dbt_ci.yml`)
 * **Trigger:** Pull requests (`opened`, `synchronize`, `reopened`) with `contents: read`, `pull-requests: write`, and `actions: write` permissions.
@@ -246,3 +246,10 @@ GitHub Actions automates validation on pull requests and deployment on pushes to
   1. Checks out the repository (`actions/checkout@v4`) and configures Python `3.11` + `uv` (`astral-sh/setup-uv@v5` with caching enabled).
   2. Installs dependencies (`uv sync`, `uv run dbt deps`) and checks connection (`uv run dbt debug --target prod`).
   3. Builds and tests production models with `uv run dbt build --target production --exclude tag:skip_prod --fail-fast` and generates docs (`uv run dbt docs generate --target production`).
+
+### Containerization (`Dockerfile.dbt` & `Dockerfile.airflow`)
+* **dbt Runtime (`marketing_analytics_dbt/Dockerfile.dbt`):**
+  * Built on `python:3.11-slim` with `git` installed and the `uv` package manager copied directly from `ghcr.io/astral-sh/uv:latest`.
+  * Runs under a dedicated non-root user (`babatunde`) inside `/app` for container security best practices.
+  * Installs locked Python dependencies (`uv sync --frozen --no-dev` from `pyproject.toml` and `uv.lock`) and pre-installs dbt packages (`uv run dbt deps`) at image build time so Airflow `DockerOperator` tasks start quickly without downloading packages at runtime.
+* **Airflow Runtime (`Dockerfile.airflow` & `docker-compose.yaml`):** Extends `apache/airflow:3.4.0` with `apache-airflow-providers-airbyte` and `apache-airflow-providers-docker` pre-installed to orchestrate Airbyte syncs and containerized dbt runs.
