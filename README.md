@@ -72,6 +72,7 @@ Specifically, the unified data model enables both technical and non-technical us
 
 ## 4. Data Architecture
 
+```text
 ┌────────────────────────────────────────────────────────────────────────────┐
 │                           APACHE AIRFLOW (Orchestrator)                    │
 │                                                                            │
@@ -103,7 +104,6 @@ Specifically, the unified data model enables both technical and non-technical us
                                                        ┌────────────────────────────┐
                                                        │ Power BI, SQL & AI Agents  │
                                                        └────────────────────────────┘
-
 ## 5. Data Sources & Description
 Raw paid advertising datasets for **Facebook Ads** and **Snapchat Ads** are synced from Google Drive into Databricks (`marketing_prod.raw`) with source freshness configured (`warn_after: 2 days`) and event timestamps tracked across fact and dimension tables.
 
