@@ -93,3 +93,41 @@ Raw paid advertising datasets for **Facebook Ads** and **Snapchat Ads** are sync
 | `ads` | `snapchat_ads_ad_history_new_ad_names` | `ad_detail_updated_at` | Ad history attributes (`ad_id`, `ad_group_id`, `ad_name`, `ad_detail_updated_at`) |
 | `adgroup` | `snapchat_ads_adgroup_history_new_ad_group_names` | `ad_group_updated_at` | Ad group history attributes (`surrogate_key`, `ad_group_id`, `campaign_id`, `ad_group_name`, `ad_group_updated_at`) |
 | `campaign` | `snapchat_ads_campaign_history_new_campaign_names` | *(not set)* | Campaign history attributes (`campaign_id`, `account_id`, `campaign_name`) |
+
+---
+
+## 6. Medallion Layers — stg / int / mart
+
+The pipeline follows a Medallion architecture in Databricks (`stg` → `int` → `mart`), progressively standardizing schemas, resolving source quirks, enriching entities, and aggregating business metrics across **Facebook Ads** and **Snapchat Ads**.
+
+### Staging (`models/staging/`)
+Staging models standardize column naming, trim whitespace, cast data types (`STRING`, `INTEGER`, `DOUBLE`, `DATE`, `TIMESTAMP`), and establish source/model tests without altering source grain or applying business aggregations:
+
+* **Facebook Staging (`models/staging/facebook/`):**
+  * `stg_facebook__accounts` — Standardizes account identifiers (`account_id`), names, account-level currency codes, and creation/update timestamps.
+  * `stg_facebook__adgroups` — Standardizes ad group identifiers (`adgroup_id`), names, and update timestamps.
+  * `stg_facebook__ads` — Standardizes ad identifiers (`ad_id`), foreign keys (`campaign_id`, `adgroup_id`, `account_id`), names, statuses (`ACTIVE`, `PAUSED`, `ARCHIVED`, `DELETED`), and update timestamps.
+  * `stg_facebook__campaigns` — Standardizes campaign identifiers (`campaign_id`), names, and update timestamps.
+  * `stg_facebook__ads_stats` — Standardizes daily performance metrics (`ad_spend`, `ad_impressions`, `ad_clicks`) and keys (`ad_id`, `account_id`, `ad_date`) using `TRY_CAST`.
+* **Snapchat Staging (`models/staging/snapchat/`):**
+  * `stg_snapchat__ads` — Standardizes Snapchat ad IDs (`ad_id`), ad group foreign keys (`adgroup_id`), ad names, and update timestamps.
+  * `stg_snapchat__adgroups` — Standardizes surrogate keys (`surrogate_key`), ad group IDs (`adgroup_id`), campaign foreign keys (`campaign_id`), ad group names, and update timestamps.
+  * `stg_snapchat__campaigns` — Standardizes campaign IDs (`campaign_id`), account IDs (`account_id`), and campaign names.
+  * `stg_snapchat__ads_stats` — Standardizes ad detail identifiers (`ad_detail_id`), spend/impression/click metrics, currency, country code, `ad_date`, and `data_src`.[cite: 2, 3, 4, 5, 6, 7]
+
+### Intermediate (`models/intermediate/`)
+Intermediate models isolate data-quality edge cases, deduplicate history records, normalize dimensions, and tag each record with `data_source` (`facebook_ads` or `snapchat_ads`):
+
+* **Facebook Intermediate (`models/intermediate/facebook/`):**
+  * `int_facebook__ads_stat` — Replaces null metric values with `0.00` / `0` via `COALESCE` across `spend`, `impressions`, and `clicks` while preserving the `(ad_id, account_id, ad_date)` grain (profiling showed 92,300 rows with 0 duplicates on that grain, alongside 1,474 null impressions, 24,337 null clicks, and 687 zero-spend rows with positive impressions).
+  * `int_facebook__ads_enriched` — Joins `stg_facebook__ads` with `stg_facebook__adgroups`, `stg_facebook__campaigns`, and `stg_facebook__accounts` via `LEFT JOIN` (safe from row inflation as dimension keys are unique) to expose account, campaign, ad group, ad attributes, and account-level currency (split across USD and EUR accounts).
+* **Snapchat Intermediate (`models/intermediate/snapchat/`):**
+  * `int_snapchat__ads_stats` — Coalesces null `spend`, `impressions`, and `clicks` to `0` (`0.00` for spend) and standardizes country codes (`de` → `Germany`, `at` → `Austria`, `ch` → `Switzerland`, `us` → `United States`) while preserving geographic granularity (`ad_id`, `ad_date`, `country`).
+  * `int_snapchat__ads_enriched` — Deduplicates `stg_snapchat__adgroups` to the latest record per `adgroup_id` using `ROW_NUMBER() OVER (PARTITION BY adgroup_id ORDER BY adgroup_updated_at DESC)` with `QUALIFY RN = 1`, then joins ads, ad groups, and campaigns via `LEFT JOIN`.[cite: 2, 3, 4, 5, 6, 7]
+
+### Marts (`models/marts/`)
+Mart models deliver unified, analytics-ready tables for BI dashboards, SQL queries, and AI analytics agents:
+
+* `marts__ads_performance` — Unions enriched Facebook and Snapchat ad performance records into a single cross-platform fact table (`ad_id`, `campaign_name`, `spend`, `impressions`, `clicks`, `currency`, `ad_date`, `data_source`).
+* `facts__agg_campaign` — Aggregates campaign-level performance grouped by `campaign_name` and `currency`, computing `total_spend`, `total_impressions`, `total_clicks`, `ctr` (`SUM(clicks) / NULLIF(SUM(impressions), 0)`), `cpc` (`SUM(spend) / NULLIF(SUM(clicks), 0)`), and `cpm` (`(SUM(spend) / NULLIF(SUM(impressions), 0)) * 1000`).
+* `facts__agg_platform` — Aggregates platform-level performance grouped by `data_source` and `currency` with the same `total_spend`, `total_impressions`, `total_clicks`, `ctr`, `cpc`, and `cpm` metrics.[cite: 2, 3, 4, 5, 6, 7]
