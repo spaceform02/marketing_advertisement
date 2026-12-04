@@ -67,3 +67,29 @@ Specifically, the unified data model enables both technical and non-technical us
 | **Containerization** | **Docker** & **Docker Compose** | Packages isolated Airflow (`Dockerfile.airflow`) and dbt (`Dockerfile.dbt`) runtime environments (`docker-compose.yaml`). |
 | **CI/CD** | **GitHub Actions** | Automates CI validation on pull requests (`dbt_ci.yml`) and production deployments (`dbt_prod.yml`). |
 | **BI & Consumption** | **Power BI**, Databricks SQL, AI Agents | Connects to curated mart tables for self-service dashboards, ad-hoc SQL queries, and natural-language analytics. |
+
+---
+
+## 4. Data Architecture
+
+## 5. Data Sources & Description
+Raw paid advertising datasets for **Facebook Ads** and **Snapchat Ads** are synced from Google Drive into Databricks (`marketing_prod.raw`) with source freshness configured (`warn_after: 2 days`) and event timestamps tracked across fact and dimension tables.
+
+### Facebook Ads (`facebook_ads` — `marketing_prod.raw`)
+
+| Source Table Name | Raw Identifier | Event Time | Grain & Key Columns |
+| :--- | :--- | :--- | :--- |
+| `ads_stats` | `ads_stats` | `ad_date` | Ad performance metrics (`ad_id`, `account_id`, `ad_spend`, `ad_impressions`, `ad_clicks`, `ad_date`) |
+| `accounts` | `new_acccount_de_randomized` | `account_updated_at` | Account attributes (`account_id`, `account_name`, `ad_currency_code`, `account_created_at`, `account_updated_at`) |
+| `adgroups` | `new_adgroup_de_randomized` | `ad_group_updated_at` | Ad group attributes (`ad_group_id`, `ad_group_name`, `ad_group_updated_at`) |
+| `ads` | `new_ads_de_randomized` | `ad_updated_at` | Ad attributes & hierarchy links (`ad_id`, `campaign_id`, `ad_group_id`, `account_id`, `ad_name`, `ad_status`, `ad_updated_at`) |
+| `campaigns` | `new_campaign_de_randomized` | `campaign_updated_at` | Campaign attributes (`campaign_id`, `campaign_name`, `campaign_updated_at`) |
+
+### Snapchat Ads (`snapchat_ads` — `marketing_prod.raw`)
+
+| Source Table Name | Raw Identifier | Event Time | Grain & Key Columns |
+| :--- | :--- | :--- | :--- |
+| `ads_stat` | `snapchat_ads_stats` | `ad_date` | Ad performance metrics & dimensions (`ad_detail_id`, `ad_currency_code`, `data_country`, `ad_spend`, `ad_impressions`, `ad_clicks`, `ad_date`, `date_src`) |
+| `ads` | `snapchat_ads_ad_history_new_ad_names` | `ad_detail_updated_at` | Ad history attributes (`ad_id`, `ad_group_id`, `ad_name`, `ad_detail_updated_at`) |
+| `adgroup` | `snapchat_ads_adgroup_history_new_ad_group_names` | `ad_group_updated_at` | Ad group history attributes (`surrogate_key`, `ad_group_id`, `campaign_id`, `ad_group_name`, `ad_group_updated_at`) |
+| `campaign` | `snapchat_ads_campaign_history_new_campaign_names` | *(not set)* | Campaign history attributes (`campaign_id`, `account_id`, `campaign_name`) |
