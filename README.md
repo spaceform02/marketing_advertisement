@@ -159,19 +159,19 @@ The dbt project organizes transformations into **17 models** across three layers
   * `facts__agg_platform` (`table`, platform & currency rollups with `ctr`, `cpc`, and `cpm`)
 
 ### Macros
-* **`macros/generate_schema_name.sql`:** Overrides dbt's default schema-concatenation behavior (`<target_schema>_<custom_schema>`) so models with a custom schema (`staging`, `intermediate`, `mart`, `elementary`) write directly to that clean schema name (`custom_schema_name | trim`), while models without a custom schema fall back to `target.schema`. This keeps schema names deterministic across environments while isolating runs by target catalog/warehouse configuration.
+* **`macros/generate_schema_name.sql`:** Overrides dbt's default schema-concatenation behaviour (`<target_schema>_<custom_schema>`) so models with a custom schema (`staging`, `intermediate`, `mart`, `elementary`) write directly to that clean schema name (`custom_schema_name | trim`), while models without a custom schema fall back to `target.schema`. This keeps schema names deterministic across environments while isolating runs by target catalog/warehouse configuration.
 
 ### Packages
 External dbt dependencies are managed in `packages.yml` (and pinned via `package-lock.yml`) and installed with `dbt deps`:
 
-* **`elementary-data/elementary` (`0.26.1`):** Captures run telemetry, test outcomes, and data observability artifacts for reporting and monitoring.
+* **`elementary-data/elementary` (`0.26.1`):** Captures run telemetry, test outcomes, and data observability artefacts for reporting and monitoring.
 * **`dbt-labs/dbt_utils` (`1.4.1`):** Provides reusable SQL/test utilities, including composite-key uniqueness checks (`dbt_utils.unique_combination_of_columns`).
 
 ---
 
 ## 8. Data Quality & Tests
 
-Data quality is enforced declaratively in YAML schema files across staging, intermediate, and mart models, paired with source freshness checks and Elementary observability artifacts:
+Data quality is enforced declaratively in YAML schema files across staging, intermediate, and mart models, paired with source freshness checks and Elementary observability artefacts:
 
 * **Source Freshness & Event Time:** Both `facebook_ads` and `snapchat_ads` sources define `freshness` (`warn_after: 2 days`) alongside `event_time` fields (`ad_date` and `*_updated_at` timestamps) to flag stale ingestion early.
 * **Primary Key & Referential Integrity Tests:**
@@ -182,4 +182,67 @@ Data quality is enforced declaratively in YAML schema files across staging, inte
   * `int_snapchat__ads_stats` tests `dbt_utils.unique_combination_of_columns` across `["ad_id", "ad_date", "country"]`.
 * **Domain & Metric Contracts:**
   * `ad_status` on Facebook ads is validated via `accepted_values` (`['ACTIVE', 'PAUSED', 'ARCHIVED', 'DELETED']`).
-  * Core fact and mart columns (`ad_id`, `spend`, `impressions`, `clicks`, `currency`, `ad_date`, `campaign_name`, `data_source`) enforce `not_null` constraints prior to downstream BI and analytical consumption.
+  * Core fact and mart columns (`ad_id`, `spend`, `impressions`, `clicks`, `currency`, `ad_date`, `campaign_name`, `data_source`) enforce `not_null` constraints before downstream BI and analytical consumption.
+
+ ---
+ 
+ 
+## 9. Orchestration — Airflow
+
+The pipeline is orchestrated via Apache Airflow (`airflow/dags/project_dag.py`) running on a custom Airflow `3.4.0` image (`Dockerfile.airflow`) with `apache-airflow-providers-airbyte` and `apache-airflow-providers-docker` installed.
+
+### DAG Configuration & Task Graph
+* **DAG ID:** `marketing_analytics_dbt_dag`
+* **Schedule & Catchup:** Scheduled daily (`schedule="@daily"`) starting `2025-01-01` (UTC) with `catchup=False` so historical intervals do not backfill automatically on deployment.
+* **Execution Chain:**
+  `trigger_airbyte_sync` → `wait_for_airbyte_sync` → `staging_marketing` → `intermediate_marketing` → `mart_marketing`
+
+### Operator & Runtime Details
+* **Airbyte Ingestion (`AirbyteTriggerSyncOperator` + `AirbyteJobSensor`):** Triggers an asynchronous Airbyte sync (`asynchronous=True`) against connection `99a9e627-12c2-4dc2-bfde-e6e19d48e14a` via `airbyte_default`, then polls until completion using `AirbyteJobSensor` (`poke_interval=60` seconds, `timeout=3600` seconds).
+* ** Containerised dbt Execution (`DockerOperator`):** Runs `uv run dbt build --select <layer>` for `staging`, `intermediate`, and `mart` inside the `marketing_analytics` container over `/var/run/docker.sock` (`api_version="auto"`, `network_mode="bridge"`, `mount_tmp_dir=False`, `auto_remove="success"`).
+* **Dynamic Environment Injection:** Filters `os.environ` for keys starting with `DATABRRICKS_` and passes them into each `DockerOperator` task at runtime rather than hardcoding credentials in DAG code.
+
+---
+
+## 10. Idempotency, Backfill & Retries
+
+* **Idempotency Across Layers:**
+  * **Ingestion (Airbyte):** Uses **Incremental | Append + Deduped** sync mode keyed by primary key (or 3-column composite grain for fact tables without a single PK: `(ad_id, account_id, ad_date)` for Facebook stats and `(ad_detail_id, ad_date, country)` for Snapchat stats), preventing duplicate raw rows on re-runs.
+  * **Intermediate (`materialized = table`):** Rebuilds intermediate tables deterministically with `ROW_NUMBER()` deduplication, surrogate keys (`ads_stat_sk`), and `COALESCE` metric normalization.
+  * **Marts (`marts__ads_performance`):** Uses `incremental` materialization with `incremental_strategy = 'insert_overwrite'` partitioned by `ad_date` and a **3-day rolling lookback** (`ad_date >= DATEADD(day, -3, (SELECT MAX(ad_date) FROM {{ this }}))`), overwriting affected date partitions cleanly on re-runs without duplicating spend, impressions, or clicks, while also capturing late-arriving ad metrics within the 3-day window.
+* **Backfills:** Because `catchup=False` is set on the DAG, historical backfills are executed intentionally—either by triggering Airbyte / dbt runs for targeted date windows or running `dbt build --full-refresh` when schema or model logic changes require full recomputation.
+* **Retries & Time Intervals:** Planned/configured reliability controls include **3 retries** on transient task failures paired with explicit retry intervals/backoff and sensor polling intervals (`poke_interval=60`s, `timeout=3600`s) so temporary network, API, or warehouse hiccups recover without manual intervention.
+
+---
+
+
+## 11. Environment — Dev vs Prod
+
+The platform uses isolated Databricks catalogs, schemas, and dbt targets across environments while treating `marketing_prod.raw` as the single source of truth for ingested raw data:
+
+* **Single Source of Truth (`marketing_prod.raw`):** Airbyte lands ingested Facebook and Snapchat tables into `marketing_prod.raw`. Both development and transformed downstream workflows read from this centralized raw layer rather than duplicating raw ingestion pipelines.
+* **Development (`dev`):** Uses the `marketing_dev` catalog (`staging`, `intermediate`, `mart` schemas) and `DEV_HTTP_PATH` / `DEV_*` variables so local and feature work can be built and tested safely without polluting production reporting tables.
+* **CI (`ci`):** Triggered on pull requests against `CI_CATALOG` and `CI_SCHEMA` using `DATABRICKS_HOST`, `DEV_HTTP_PATH`, and `DATABRICKS_PAT_TOKEN` to validate changes in an isolated test context before merging.
+* **Production (`prod` / `production`):** Targets `PROD_CATALOG`, `PROD_SCHEMA`, and `PROD_HTTP_PATH` using service principal credentials (`DATABRICKS_CLIENT_ID` / `DATABRICKS_CLIENT_SECRET`) for production deployments and scheduled runs.
+
+---
+
+## 12. CI/CD — GitHub Actions + Docker
+
+GitHub Actions automates validation on pull requests and deployment on pushes to `main` inside `marketing_analytics_dbt`, using Python `3.11` and `uv` alongside containerized runtimes (`Dockerfile.airflow` and `marketing_analytics_dbt/Dockerfile.dbt`).
+
+### Continuous Integration (`dbt_ci.yml`)
+* **Trigger:** Pull requests (`opened`, `synchronize`, `reopened`) with `contents: read`, `pull-requests: write`, and `actions: write` permissions.
+* **Runtime & Environment:** Runs on `ubuntu-latest` with working directory `marketing_analytics_dbt`, injecting `DATABRICKS_HOST`, `DEV_HTTP_PATH`, `CI_CATALOG`, `CI_SCHEMA`, and `DATABRICKS_PAT_TOKEN`.
+* **Pipeline Steps:**
+  1. Checks out the repository (`actions/checkout@v4`) and sets up Python `3.11` + `uv` (`astral-sh/setup-uv@v5` with caching enabled).
+  2. Installs dependencies (`uv sync`, `uv run dbt deps`) and verifies connectivity (`uv run dbt debug`).
+  3. Builds and tests models against `--target ci` with `--exclude tag:skip_ci --fail-fast`, then generates dbt docs (`uv run dbt docs generate --target ci`).
+
+### Production Deployment (`dbt_prod.yml`)
+* **Trigger:** Pushes to `main` with `contents: read` and `actions: write` permissions.
+* **Runtime & Environment:** Runs on `ubuntu-latest` with working directory `marketing_analytics_dbt`, injecting `DATABRICKS_HOST`, `PROD_HTTP_PATH`, `PROD_CATALOG`, `PROD_SCHEMA`, `DATABRICKS_CLIENT_ID` (from `PROD_CLIENT_ID`), and `DATABRICKS_CLIENT_SECRET` (from `PROD_CLIENT_SECRET`).
+* **Pipeline Steps:**
+  1. Checks out the repository (`actions/checkout@v4`) and configures Python `3.11` + `uv` (`astral-sh/setup-uv@v5` with caching enabled).
+  2. Installs dependencies (`uv sync`, `uv run dbt deps`) and checks connection (`uv run dbt debug --target prod`).
+  3. Builds and tests production models with `uv run dbt build --target production --exclude tag:skip_prod --fail-fast` and generates docs (`uv run dbt docs generate --target production`).
