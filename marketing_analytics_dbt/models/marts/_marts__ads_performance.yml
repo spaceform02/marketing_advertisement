@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: marts__ads_performance 
+    description: "A consolidated facts table containing ad performance metrics (spend, impressions, clicks) and descriptive dimensions (campaign name, currency) across Facebook and Snapchat."
+    columns:
+      - name: ads_stat_sk
+        description: "Surrogate key for the ads_stat record."
+        tests:
+          - unique
+          - not_null
+      - name: ad_id
+        description: "The unique identifier for the ad, one of the primary grain of the table."
+        tests:
+          - not_null
+      - name: account_id
+        description: "The unique identifier for the advertising account."
+        tests:
+          - not_null
+      - name: campaign_name
+        description: "The name of the campaign associated with the ad."
+        tests:
+          - not_null
+      - name: spend
+        description: "The monetary amount spent on the ad."
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+      - name: impressions
+        description: "The total number of times the ad was displayed."
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+      - name: clicks
+        description: "The total number of clicks the ad received."
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+      - name: currency
+        description: "The currency code associated with the ad spend."
+        tests:
+          - not_null
+      - name: country
+        description: "The country code associated with the ad performance metrics, one of the primary grain of the table."
+        tests:
+          - not_null
+      - name: ad_date
+        description: "The date the ad performance metrics were recorded, one of the primary grain of the table."
+        tests:
+          - not_null
+      - name: data_source
+        description: "The source platform of the ad data (e.g., facebook, snapchat)."
+        tests:
+          - not_null
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - ad_id
+            - ad_date
+            - country

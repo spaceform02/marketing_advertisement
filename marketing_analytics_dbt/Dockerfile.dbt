@@ -1,0 +1,40 @@
+# build a base image for dbt development using python 3.11 slim
+FROM python:3.11-slim
+
+# install system dependencies
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git \
+    && rm -rf /var/lib/apt/lists/*
+
+# copy the uv binary from the builder image
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+
+# create a non-root user
+RUN useradd -ms /bin/bash babatunde
+
+
+#Create a folder and make the new user the owner of the folder
+RUN mkdir -p /app && chown -R babatunde:babatunde /app
+
+# set user and working directory
+USER babatunde   
+WORKDIR /app
+
+# copy project dependencies
+COPY --chown=babatunde:babatunde pyproject.toml uv.lock ./
+
+# install dependencies
+RUN uv sync --frozen --no-dev
+
+# copy the rest of the project files
+COPY --chown=babatunde:babatunde . .
+
+# install dbt packages
+RUN uv run dbt deps
+
+
+# Default command to run when the container starts
+ENTRYPOINT []
+CMD ["bash"]
+
+   

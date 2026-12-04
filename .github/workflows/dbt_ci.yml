@@ -1,0 +1,53 @@
+name: Continuous Integration
+
+on:
+    pull_request:
+        types: [opened, synchronize, reopened]
+
+permissions:
+    contents: read
+    pull-requests: write
+    actions: write
+
+jobs:
+    build:
+        name: build the dbt models
+        runs-on: ubuntu-latest
+
+        # 1. Set the working directory for the ENTIRE job automatically
+        defaults:
+            run:
+                working-directory: marketing_analytics_dbt
+
+        # Hoisted to job-level so every step inherits them automatically
+        env:
+            DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+            DEV_HTTP_PATH: ${{ secrets.DEV_HTTP_PATH }}
+            CI_CATALOG: ${{ secrets.CI_CATALOG }}
+            CI_SCHEMA: ${{ secrets.CI_SCHEMA }}
+            DATABRICKS_PAT_TOKEN: ${{ secrets.DATABRICKS_PAT_TOKEN }}
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+         
+            - name: Set up Python & uv package manager
+              uses: astral-sh/setup-uv@v5
+              with:
+                  python-version: 3.11
+                  enable-cache: true
+
+            - name: Install project dependencies
+              run: uv sync
+
+            - name: Test dbt connections
+              run: uv run dbt debug
+
+            - name: Install dbt dependencies
+              run: uv run dbt deps
+
+            - name: Run and test dbt models
+              run: uv run dbt build --target ci --exclude tag:skip_ci --fail-fast
+            
+            - name: Generate dbt docs
+              run: uv run dbt docs generate --target ci

@@ -1,0 +1,1332 @@
+2026-10-14 00:32:35 — INFO — Running with edr=0.26.1
+2026-10-14 00:32:38 — DEBUG — profiles.yml not found at /home/spaceform/.dbt/profiles.yml
+2026-10-14 00:32:38 — INFO — Installing packages for edr internal dbt package...
+2026-10-14 00:32:38 — INFO — Running dbt command --log-format json deps --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-14 00:32:42 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_latest_invocation", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-14 00:32:42 — ERROR — Unable to get the latest invocation: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'[0m
+2026-10-14 00:32:42 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-14 00:32:43 — DEBUG — Could not get warehouse info.
+Traceback (most recent call last):
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/data_monitoring/data_monitoring.py", line 139, in _get_warehouse_info
+    self.internal_dbt_runner.run_operation(
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 369, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 227, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 264, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/api_dbt_runner.py", line 59, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+2026-10-14 00:32:43 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_elementary_database_and_schema", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-14 00:32:43 — ERROR — Failed to parse Elementary's database and schema.[0m
+2026-10-14 00:32:43 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_test_results", "macro_args": {"days_back": 7, "invocations_per_test": 720, "disable_passed_test_metrics": false, "skip_test_result_rows": false}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-14 00:32:44 — ERROR — Could not generate the report - Error: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+Please reach out to our community for help with this issue.[0m
+Traceback (most recent call last):
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/report/report.py", line 85, in get_report_data
+    tests_api = TestsAPI(
+                ^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 53, in __init__
+    self.test_results_db_rows = self._get_test_results_db_rows(
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 67, in _get_test_results_db_rows
+    return self.tests_fetcher.get_all_test_results_db_rows(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/fetchers/tests/tests.py", line 27, in get_all_test_results_db_rows
+    run_operation_response = self.dbt_runner.run_operation(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 369, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 227, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 264, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/api_dbt_runner.py", line 59, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+2026-10-14 00:35:26 — INFO — Running with edr=0.26.1
+2026-10-14 00:35:29 — DEBUG — profiles.yml not found at /home/spaceform/.dbt/profiles.yml
+2026-10-14 00:35:29 — DEBUG — profiles.yml not found at /home/spaceform/.dbt/profiles.yml
+2026-10-14 00:35:29 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_latest_invocation", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/spaceform/.dbt
+[31;20m2026-10-14 00:35:29 — ERROR — Unable to get the latest invocation: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'[0m
+2026-10-14 00:35:30 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/spaceform/.dbt
+2026-10-14 00:35:30 — DEBUG — Could not get warehouse info.
+Traceback (most recent call last):
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/data_monitoring/data_monitoring.py", line 139, in _get_warehouse_info
+    self.internal_dbt_runner.run_operation(
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 369, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 227, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 264, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/api_dbt_runner.py", line 59, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+2026-10-14 00:35:30 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_elementary_database_and_schema", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/spaceform/.dbt
+[31;20m2026-10-14 00:35:31 — ERROR — Failed to parse Elementary's database and schema.[0m
+2026-10-14 00:35:31 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_test_results", "macro_args": {"days_back": 7, "invocations_per_test": 720, "disable_passed_test_metrics": false, "skip_test_result_rows": false}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/spaceform/.dbt
+[31;20m2026-10-14 00:35:31 — ERROR — Could not generate the report - Error: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+Please reach out to our community for help with this issue.[0m
+Traceback (most recent call last):
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/report/report.py", line 85, in get_report_data
+    tests_api = TestsAPI(
+                ^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 53, in __init__
+    self.test_results_db_rows = self._get_test_results_db_rows(
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 67, in _get_test_results_db_rows
+    return self.tests_fetcher.get_all_test_results_db_rows(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/fetchers/tests/tests.py", line 27, in get_all_test_results_db_rows
+    run_operation_response = self.dbt_runner.run_operation(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 369, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 227, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 264, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/api_dbt_runner.py", line 59, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+2026-10-14 00:38:16 — INFO — Running with edr=0.26.1
+2026-10-14 00:45:03 — INFO — Running with edr=0.26.1
+2026-10-14 00:45:06 — DEBUG — profiles.yml not found at /home/spaceform/.dbt/profiles.yml
+2026-10-14 00:45:06 — DEBUG — profiles.yml not found at /home/spaceform/.dbt/profiles.yml
+2026-10-14 00:45:06 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_latest_invocation", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/spaceform/.dbt
+[31;20m2026-10-14 00:45:06 — ERROR — Unable to get the latest invocation: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'[0m
+2026-10-14 00:45:06 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/spaceform/.dbt
+2026-10-14 00:45:07 — DEBUG — Could not get warehouse info.
+Traceback (most recent call last):
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/data_monitoring/data_monitoring.py", line 139, in _get_warehouse_info
+    self.internal_dbt_runner.run_operation(
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 369, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 227, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 264, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/api_dbt_runner.py", line 59, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+2026-10-14 00:45:07 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_elementary_database_and_schema", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/spaceform/.dbt
+[31;20m2026-10-14 00:45:07 — ERROR — Failed to parse Elementary's database and schema.[0m
+2026-10-14 00:45:07 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_test_results", "macro_args": {"days_back": 7, "invocations_per_test": 720, "disable_passed_test_metrics": false, "skip_test_result_rows": false}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/spaceform/.dbt
+[31;20m2026-10-14 00:45:08 — ERROR — Could not generate the report - Error: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+Please reach out to our community for help with this issue.[0m
+Traceback (most recent call last):
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/report/report.py", line 85, in get_report_data
+    tests_api = TestsAPI(
+                ^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 53, in __init__
+    self.test_results_db_rows = self._get_test_results_db_rows(
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 67, in _get_test_results_db_rows
+    return self.tests_fetcher.get_all_test_results_db_rows(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/fetchers/tests/tests.py", line 27, in get_all_test_results_db_rows
+    run_operation_response = self.dbt_runner.run_operation(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 369, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 227, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 264, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/api_dbt_runner.py", line 59, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+2026-10-14 00:52:35 — INFO — Running with edr=0.26.1
+2026-10-14 00:58:16 — INFO — Running with edr=0.26.1
+2026-10-14 00:58:19 — DEBUG — profiles.yml not found at /home/spaceform/.dbt/profiles.yml
+2026-10-14 00:58:19 — DEBUG — profiles.yml not found at /home/spaceform/.dbt/profiles.yml
+2026-10-14 00:58:19 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_latest_invocation", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/spaceform/.dbt --target dev
+[31;20m2026-10-14 00:58:19 — ERROR — Unable to get the latest invocation: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'[0m
+2026-10-14 00:58:19 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/spaceform/.dbt --target dev
+2026-10-14 00:58:20 — DEBUG — Could not get warehouse info.
+Traceback (most recent call last):
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/data_monitoring/data_monitoring.py", line 139, in _get_warehouse_info
+    self.internal_dbt_runner.run_operation(
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 369, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 227, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 264, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/api_dbt_runner.py", line 59, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+2026-10-14 00:58:20 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_elementary_database_and_schema", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/spaceform/.dbt --target dev
+[31;20m2026-10-14 00:58:21 — ERROR — Failed to parse Elementary's database and schema.[0m
+2026-10-14 00:58:21 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_test_results", "macro_args": {"days_back": 7, "invocations_per_test": 720, "disable_passed_test_metrics": false, "skip_test_result_rows": false}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/spaceform/.dbt --target dev
+[31;20m2026-10-14 00:58:21 — ERROR — Could not generate the report - Error: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+Please reach out to our community for help with this issue.[0m
+Traceback (most recent call last):
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/report/report.py", line 85, in get_report_data
+    tests_api = TestsAPI(
+                ^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 53, in __init__
+    self.test_results_db_rows = self._get_test_results_db_rows(
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 67, in _get_test_results_db_rows
+    return self.tests_fetcher.get_all_test_results_db_rows(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/fetchers/tests/tests.py", line 27, in get_all_test_results_db_rows
+    run_operation_response = self.dbt_runner.run_operation(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 369, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 227, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 264, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/api_dbt_runner.py", line 59, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+2026-10-14 01:06:53 — INFO — Running with edr=0.26.1
+2026-10-14 01:06:55 — DEBUG — profiles.yml not found at /home/spaceform/.dbt/profiles.yml
+2026-10-14 01:06:55 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_latest_invocation", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-14 01:06:56 — ERROR — Unable to get the latest invocation: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'[0m
+2026-10-14 01:06:56 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-14 01:06:57 — DEBUG — Could not get warehouse info.
+Traceback (most recent call last):
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/data_monitoring/data_monitoring.py", line 139, in _get_warehouse_info
+    self.internal_dbt_runner.run_operation(
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 369, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 227, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 264, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/api_dbt_runner.py", line 59, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+2026-10-14 01:06:57 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_elementary_database_and_schema", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-14 01:06:57 — ERROR — Failed to parse Elementary's database and schema.[0m
+2026-10-14 01:06:57 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_test_results", "macro_args": {"days_back": 7, "invocations_per_test": 720, "disable_passed_test_metrics": false, "skip_test_result_rows": false}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-14 01:06:58 — ERROR — Could not generate the report - Error: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+Please reach out to our community for help with this issue.[0m
+Traceback (most recent call last):
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/report/report.py", line 85, in get_report_data
+    tests_api = TestsAPI(
+                ^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 53, in __init__
+    self.test_results_db_rows = self._get_test_results_db_rows(
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 67, in _get_test_results_db_rows
+    return self.tests_fetcher.get_all_test_results_db_rows(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/fetchers/tests/tests.py", line 27, in get_all_test_results_db_rows
+    run_operation_response = self.dbt_runner.run_operation(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 369, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 227, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 264, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/api_dbt_runner.py", line 59, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+2026-10-14 01:15:40 — INFO — Running with edr=0.26.1
+2026-10-14 01:15:42 — DEBUG — profiles.yml not found at /home/spaceform/.dbt/profiles.yml
+2026-10-14 01:15:42 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_latest_invocation", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-14 01:15:43 — ERROR — Unable to get the latest invocation: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'[0m
+2026-10-14 01:15:43 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-14 01:15:44 — DEBUG — Could not get warehouse info.
+Traceback (most recent call last):
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/data_monitoring/data_monitoring.py", line 139, in _get_warehouse_info
+    self.internal_dbt_runner.run_operation(
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 369, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 227, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 264, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/api_dbt_runner.py", line 59, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+2026-10-14 01:15:44 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_elementary_database_and_schema", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-14 01:15:44 — ERROR — Failed to parse Elementary's database and schema.[0m
+2026-10-14 01:15:44 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_test_results", "macro_args": {"days_back": 7, "invocations_per_test": 720, "disable_passed_test_metrics": false, "skip_test_result_rows": false}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-14 01:15:45 — ERROR — Could not generate the report - Error: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+Please reach out to our community for help with this issue.[0m
+Traceback (most recent call last):
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/report/report.py", line 85, in get_report_data
+    tests_api = TestsAPI(
+                ^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 53, in __init__
+    self.test_results_db_rows = self._get_test_results_db_rows(
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 67, in _get_test_results_db_rows
+    return self.tests_fetcher.get_all_test_results_db_rows(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/fetchers/tests/tests.py", line 27, in get_all_test_results_db_rows
+    run_operation_response = self.dbt_runner.run_operation(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 369, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 227, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 264, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/api_dbt_runner.py", line 59, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+2026-10-22 20:09:56 — INFO — Running with edr=0.26.1
+2026-10-22 20:09:59 — DEBUG — profiles.yml not found at /home/spaceform/.dbt/profiles.yml
+2026-10-22 20:09:59 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_latest_invocation", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-22 20:10:00 — ERROR — Unable to get the latest invocation: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'[0m
+2026-10-22 20:10:00 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 20:10:00 — DEBUG — Could not get warehouse info.
+Traceback (most recent call last):
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/data_monitoring/data_monitoring.py", line 139, in _get_warehouse_info
+    self.internal_dbt_runner.run_operation(
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 369, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 227, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 264, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/api_dbt_runner.py", line 59, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+2026-10-22 20:10:00 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_elementary_database_and_schema", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-22 20:10:01 — ERROR — Failed to parse Elementary's database and schema.[0m
+2026-10-22 20:10:01 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_test_results", "macro_args": {"days_back": 7, "invocations_per_test": 720, "disable_passed_test_metrics": false, "skip_test_result_rows": false}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-22 20:10:01 — ERROR — Could not generate the report - Error: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+Please reach out to our community for help with this issue.[0m
+Traceback (most recent call last):
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/report/report.py", line 85, in get_report_data
+    tests_api = TestsAPI(
+                ^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 53, in __init__
+    self.test_results_db_rows = self._get_test_results_db_rows(
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 67, in _get_test_results_db_rows
+    return self.tests_fetcher.get_all_test_results_db_rows(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/fetchers/tests/tests.py", line 27, in get_all_test_results_db_rows
+    run_operation_response = self.dbt_runner.run_operation(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 369, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 227, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 264, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/api_dbt_runner.py", line 59, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+2026-10-22 20:16:53 — INFO — Running with edr=0.26.1
+2026-10-22 20:16:55 — DEBUG — profiles.yml not found at /home/spaceform/.dbt/profiles.yml
+2026-10-22 20:16:55 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_latest_invocation", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-22 20:16:56 — ERROR — Unable to get the latest invocation: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'[0m
+2026-10-22 20:16:56 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 20:16:57 — DEBUG — Could not get warehouse info.
+Traceback (most recent call last):
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/data_monitoring/data_monitoring.py", line 139, in _get_warehouse_info
+    self.internal_dbt_runner.run_operation(
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 369, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 227, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 264, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/api_dbt_runner.py", line 59, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+2026-10-22 20:16:57 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_elementary_database_and_schema", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-22 20:16:57 — ERROR — Failed to parse Elementary's database and schema.[0m
+2026-10-22 20:16:57 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_test_results", "macro_args": {"days_back": 7, "invocations_per_test": 720, "disable_passed_test_metrics": false, "skip_test_result_rows": false}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-22 20:16:58 — ERROR — Could not generate the report - Error: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+Please reach out to our community for help with this issue.[0m
+Traceback (most recent call last):
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/report/report.py", line 85, in get_report_data
+    tests_api = TestsAPI(
+                ^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 53, in __init__
+    self.test_results_db_rows = self._get_test_results_db_rows(
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 67, in _get_test_results_db_rows
+    return self.tests_fetcher.get_all_test_results_db_rows(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/fetchers/tests/tests.py", line 27, in get_all_test_results_db_rows
+    run_operation_response = self.dbt_runner.run_operation(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 369, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 227, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 264, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/api_dbt_runner.py", line 59, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+2026-10-22 20:19:22 — INFO — Running with edr=0.26.1
+2026-10-22 20:19:25 — DEBUG — profiles.yml not found at /home/spaceform/.dbt/profiles.yml
+2026-10-22 20:19:25 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_latest_invocation", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-22 20:19:26 — ERROR — Unable to get the latest invocation: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'[0m
+2026-10-22 20:19:26 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 20:19:27 — DEBUG — Could not get warehouse info.
+Traceback (most recent call last):
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/data_monitoring/data_monitoring.py", line 139, in _get_warehouse_info
+    self.internal_dbt_runner.run_operation(
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 369, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 227, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 264, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/api_dbt_runner.py", line 59, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+2026-10-22 20:19:27 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_elementary_database_and_schema", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-22 20:19:27 — ERROR — Failed to parse Elementary's database and schema.[0m
+2026-10-22 20:19:27 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_test_results", "macro_args": {"days_back": 7, "invocations_per_test": 720, "disable_passed_test_metrics": false, "skip_test_result_rows": false}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-22 20:19:28 — ERROR — Could not generate the report - Error: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+Please reach out to our community for help with this issue.[0m
+Traceback (most recent call last):
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/report/report.py", line 85, in get_report_data
+    tests_api = TestsAPI(
+                ^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 53, in __init__
+    self.test_results_db_rows = self._get_test_results_db_rows(
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 67, in _get_test_results_db_rows
+    return self.tests_fetcher.get_all_test_results_db_rows(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/fetchers/tests/tests.py", line 27, in get_all_test_results_db_rows
+    run_operation_response = self.dbt_runner.run_operation(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 369, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 227, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 264, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/api_dbt_runner.py", line 59, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+2026-10-22 20:20:48 — INFO — Running with edr=0.26.1
+2026-10-22 20:20:50 — DEBUG — profiles.yml not found at /home/spaceform/.dbt/profiles.yml
+2026-10-22 20:20:50 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_latest_invocation", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-22 20:20:51 — ERROR — Unable to get the latest invocation: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'[0m
+2026-10-22 20:20:51 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 20:20:52 — DEBUG — Could not get warehouse info.
+Traceback (most recent call last):
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/data_monitoring/data_monitoring.py", line 139, in _get_warehouse_info
+    self.internal_dbt_runner.run_operation(
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 369, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 227, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 264, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/api_dbt_runner.py", line 59, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+2026-10-22 20:20:52 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_elementary_database_and_schema", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-22 20:20:52 — ERROR — Failed to parse Elementary's database and schema.[0m
+2026-10-22 20:20:52 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_test_results", "macro_args": {"days_back": 7, "invocations_per_test": 720, "disable_passed_test_metrics": false, "skip_test_result_rows": false}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-22 20:20:53 — ERROR — Could not generate the report - Error: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+Please reach out to our community for help with this issue.[0m
+Traceback (most recent call last):
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/report/report.py", line 85, in get_report_data
+    tests_api = TestsAPI(
+                ^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 53, in __init__
+    self.test_results_db_rows = self._get_test_results_db_rows(
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 67, in _get_test_results_db_rows
+    return self.tests_fetcher.get_all_test_results_db_rows(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/fetchers/tests/tests.py", line 27, in get_all_test_results_db_rows
+    run_operation_response = self.dbt_runner.run_operation(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 369, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 227, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 264, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/api_dbt_runner.py", line 59, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+2026-10-22 21:42:49 — INFO — Running with edr=0.26.1
+2026-10-22 21:42:52 — DEBUG — profiles.yml not found at /home/spaceform/.dbt/profiles.yml
+2026-10-22 21:42:52 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_latest_invocation", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-22 21:42:53 — ERROR — Unable to get the latest invocation: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'[0m
+2026-10-22 21:42:53 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 21:42:53 — DEBUG — Could not get warehouse info.
+Traceback (most recent call last):
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/data_monitoring/data_monitoring.py", line 139, in _get_warehouse_info
+    self.internal_dbt_runner.run_operation(
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 369, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 227, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 264, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/api_dbt_runner.py", line 59, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+2026-10-22 21:42:53 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_elementary_database_and_schema", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-22 21:42:54 — ERROR — Failed to parse Elementary's database and schema.[0m
+2026-10-22 21:42:54 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_test_results", "macro_args": {"days_back": 7, "invocations_per_test": 720, "disable_passed_test_metrics": false, "skip_test_result_rows": false}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-22 21:42:55 — ERROR — Could not generate the report - Error: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+Please reach out to our community for help with this issue.[0m
+Traceback (most recent call last):
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/report/report.py", line 85, in get_report_data
+    tests_api = TestsAPI(
+                ^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 53, in __init__
+    self.test_results_db_rows = self._get_test_results_db_rows(
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 67, in _get_test_results_db_rows
+    return self.tests_fetcher.get_all_test_results_db_rows(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/fetchers/tests/tests.py", line 27, in get_all_test_results_db_rows
+    run_operation_response = self.dbt_runner.run_operation(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 369, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 227, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 264, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/api_dbt_runner.py", line 59, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+2026-10-22 21:47:12 — INFO — Running with edr=0.26.1
+2026-10-22 21:47:16 — DEBUG — profiles.yml not found at /home/spaceform/.dbt/profiles.yml
+2026-10-22 21:47:16 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_latest_invocation", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-22 21:47:17 — ERROR — Unable to get the latest invocation: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'[0m
+2026-10-22 21:47:17 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 21:47:18 — DEBUG — Could not get warehouse info.
+Traceback (most recent call last):
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/data_monitoring/data_monitoring.py", line 139, in _get_warehouse_info
+    self.internal_dbt_runner.run_operation(
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 369, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 227, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 264, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/api_dbt_runner.py", line 59, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+2026-10-22 21:47:18 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_elementary_database_and_schema", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-22 21:47:18 — ERROR — Failed to parse Elementary's database and schema.[0m
+2026-10-22 21:47:18 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_test_results", "macro_args": {"days_back": 7, "invocations_per_test": 720, "disable_passed_test_metrics": false, "skip_test_result_rows": false}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-22 21:47:19 — ERROR — Could not generate the report - Error: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+Please reach out to our community for help with this issue.[0m
+Traceback (most recent call last):
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/report/report.py", line 85, in get_report_data
+    tests_api = TestsAPI(
+                ^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 53, in __init__
+    self.test_results_db_rows = self._get_test_results_db_rows(
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 67, in _get_test_results_db_rows
+    return self.tests_fetcher.get_all_test_results_db_rows(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/fetchers/tests/tests.py", line 27, in get_all_test_results_db_rows
+    run_operation_response = self.dbt_runner.run_operation(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 369, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 227, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 264, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/api_dbt_runner.py", line 59, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+2026-10-22 22:20:06 — INFO — Running with edr=0.26.1
+2026-10-22 22:20:10 — DEBUG — Resolved adapter type 'databricks' for target 'dev'
+2026-10-22 22:20:10 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_latest_invocation", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-22 22:20:32 — ERROR — Unable to get the latest invocation: Failed to run dbt command.
+{"info": {"name": "RunningOperationCaughtError", "code": "Q001", "msg": "[\u001b[31mERROR\u001b[0m]: Encountered an error while running operation: Database Error\n  Database Error\n    Database Error\n      Database Error\n        Error during request to server: : Invalid access token.. ", "level": "error", "invocationId": "d0a8f76a-40bb-4948-8617-f260a819d7cf", "pid": 8444, "thread": "MainThread", "ts": "2026-10-22T20:20:31.563045Z"}, "data": {"exc": "Database Error\n  Database Error\n    Database Error\n      Database Error\n        Error during request to server: : Invalid access token.. "}}[0m
+2026-10-22 22:20:32 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:20:33 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 517
+2026-10-22 22:20:33 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_elementary_database_and_schema", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:20:35 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_elementary_database_and_schema", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 453
+2026-10-22 22:20:35 — INFO — Elementary's database and schema: 'marketing_dev.elementary'
+2026-10-22 22:20:35 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_test_results", "macro_args": {"days_back": 7, "invocations_per_test": 720, "disable_passed_test_metrics": false, "skip_test_result_rows": false}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+[31;20m2026-10-22 22:20:37 — ERROR — Could not generate the report - Error: Failed to run dbt command.
+{"info": {"name": "RunningOperationCaughtError", "code": "Q001", "msg": "[\u001b[31mERROR\u001b[0m]: Encountered an error while running operation: Database Error\n  Database Error\n    Database Error\n      Database Error\n        Error during request to server: : Invalid access token.. ", "level": "error", "invocationId": "6a7761b1-a21b-45a7-b6ff-35b49dbddc47", "pid": 8444, "thread": "MainThread", "ts": "2026-10-22T20:20:36.669286Z"}, "data": {"exc": "Database Error\n  Database Error\n    Database Error\n      Database Error\n        Error during request to server: : Invalid access token.. "}}
+Please reach out to our community for help with this issue.[0m
+Traceback (most recent call last):
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/report/report.py", line 85, in get_report_data
+    tests_api = TestsAPI(
+                ^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 53, in __init__
+    self.test_results_db_rows = self._get_test_results_db_rows(
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 67, in _get_test_results_db_rows
+    return self.tests_fetcher.get_all_test_results_db_rows(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/fetchers/tests/tests.py", line 27, in get_all_test_results_db_rows
+    run_operation_response = self.dbt_runner.run_operation(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 369, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 227, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 264, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/clients/dbt/api_dbt_runner.py", line 59, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+{"info": {"name": "RunningOperationCaughtError", "code": "Q001", "msg": "[\u001b[31mERROR\u001b[0m]: Encountered an error while running operation: Database Error\n  Database Error\n    Database Error\n      Database Error\n        Error during request to server: : Invalid access token.. ", "level": "error", "invocationId": "6a7761b1-a21b-45a7-b6ff-35b49dbddc47", "pid": 8444, "thread": "MainThread", "ts": "2026-10-22T20:20:36.669286Z"}, "data": {"exc": "Database Error\n  Database Error\n    Database Error\n      Database Error\n        Error during request to server: : Invalid access token.. "}}
+2026-10-22 22:24:27 — INFO — Running with edr=0.26.1
+2026-10-22 22:24:30 — DEBUG — Resolved adapter type 'databricks' for target 'dev'
+2026-10-22 22:24:30 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_latest_invocation", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:24:55 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_latest_invocation", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 2607
+2026-10-22 22:24:55 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:24:56 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 517
+2026-10-22 22:24:56 — INFO — edr (0.26.1) and Elementary's dbt package (0.26.1) are compatible.
+2026-10-22 22:24:56 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_elementary_database_and_schema", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:24:57 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_elementary_database_and_schema", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 453
+2026-10-22 22:24:57 — INFO — Elementary's database and schema: 'marketing_dev.elementary'
+2026-10-22 22:24:57 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_test_results", "macro_args": {"days_back": 7, "invocations_per_test": 720, "disable_passed_test_metrics": false, "skip_test_result_rows": false}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:25:07 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_test_results", "macro_args": {"days_back": 7, "invocations_per_test": 720, "disable_passed_test_metrics": false, "skip_test_result_rows": false}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 401
+2026-10-22 22:25:07 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_source_freshness_results", "macro_args": {"days_back": 7, "invocations_per_test": 720}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:25:13 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_source_freshness_results", "macro_args": {"days_back": 7, "invocations_per_test": 720}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 401
+2026-10-22 22:25:13 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_seeds", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:25:16 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_seeds", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 401
+2026-10-22 22:25:16 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_snapshots", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:25:21 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_snapshots", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 401
+2026-10-22 22:25:21 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models", "macro_args": {"exclude_elementary": true}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:25:25 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models", "macro_args": {"exclude_elementary": true}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 20071
+2026-10-22 22:25:25 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_sources", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:25:31 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_sources", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 9397
+2026-10-22 22:25:31 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_exposures", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:25:37 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_exposures", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 401
+2026-10-22 22:25:37 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_singular_tests", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:25:40 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_singular_tests", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 401
+2026-10-22 22:25:40 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models_runs", "macro_args": {"days_back": 7, "exclude_elementary": true}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:25:45 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models_runs", "macro_args": {"days_back": 7, "exclude_elementary": true}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 401
+2026-10-22 22:25:45 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_dbt_models_test_coverage", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:25:49 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_dbt_models_test_coverage", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 4197
+2026-10-22 22:25:49 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_tests", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:25:53 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_tests", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 183595
+2026-10-22 22:25:53 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_nodes_depends_on_nodes", "macro_args": {"exclude_elementary": true}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:25:57 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_nodes_depends_on_nodes", "macro_args": {"exclude_elementary": true}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 11055
+2026-10-22 22:25:57 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models_latest_invocation", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:26:03 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models_latest_invocation", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 7465
+2026-10-22 22:26:03 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models_latest_invocations_data", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:26:09 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models_latest_invocations_data", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 947
+2026-10-22 22:29:59 — INFO — Running with edr=0.26.1
+2026-10-22 22:47:33 — INFO — Running with edr=0.26.1
+2026-10-22 22:47:36 — DEBUG — Resolved adapter type 'databricks' for target 'dev'
+2026-10-22 22:47:36 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_latest_invocation", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:47:47 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_latest_invocation", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 2576
+2026-10-22 22:47:47 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:47:49 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 518
+2026-10-22 22:47:49 — INFO — edr (0.26.1) and Elementary's dbt package (0.26.1) are compatible.
+2026-10-22 22:47:49 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_elementary_database_and_schema", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:47:50 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_elementary_database_and_schema", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 454
+2026-10-22 22:47:50 — INFO — Elementary's database and schema: 'marketing_dev.elementary'
+2026-10-22 22:47:50 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_test_results", "macro_args": {"days_back": 7, "invocations_per_test": 720, "disable_passed_test_metrics": false, "skip_test_result_rows": false}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:48:00 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_test_results", "macro_args": {"days_back": 7, "invocations_per_test": 720, "disable_passed_test_metrics": false, "skip_test_result_rows": false}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 343848
+2026-10-22 22:48:00 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_source_freshness_results", "macro_args": {"days_back": 7, "invocations_per_test": 720}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:48:05 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_source_freshness_results", "macro_args": {"days_back": 7, "invocations_per_test": 720}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 402
+2026-10-22 22:48:05 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_seeds", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:48:08 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_seeds", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 402
+2026-10-22 22:48:08 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_snapshots", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:48:11 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_snapshots", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 402
+2026-10-22 22:48:11 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models", "macro_args": {"exclude_elementary": true}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:48:15 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models", "macro_args": {"exclude_elementary": true}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 20072
+2026-10-22 22:48:15 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_sources", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:48:19 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_sources", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 9398
+2026-10-22 22:48:19 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_exposures", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:48:24 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_exposures", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 402
+2026-10-22 22:48:24 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_singular_tests", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:48:27 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_singular_tests", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 402
+2026-10-22 22:48:27 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models_runs", "macro_args": {"days_back": 7, "exclude_elementary": true}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:48:31 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models_runs", "macro_args": {"days_back": 7, "exclude_elementary": true}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 402
+2026-10-22 22:48:31 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_dbt_models_test_coverage", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:48:35 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_dbt_models_test_coverage", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 4198
+2026-10-22 22:48:35 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_tests", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:48:40 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_tests", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 195602
+2026-10-22 22:48:40 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_nodes_depends_on_nodes", "macro_args": {"exclude_elementary": true}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:48:44 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_nodes_depends_on_nodes", "macro_args": {"exclude_elementary": true}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 11056
+2026-10-22 22:48:44 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models_latest_invocation", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:48:48 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models_latest_invocation", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 7466
+2026-10-22 22:48:48 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models_latest_invocations_data", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
+2026-10-22 22:48:53 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models_latest_invocations_data", "macro_args": {}} --project-dir /home/spaceform/marketing_analytics_dbt/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project' is 950

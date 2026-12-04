@@ -1,0 +1,11 @@
+#Git & CI/CD
+.github
+.git
+
+.env
+.venv
+logs/
+target/
+dbt_packages/
+__pycache__/
+*.pyc

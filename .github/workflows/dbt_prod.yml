@@ -1,0 +1,54 @@
+name: Production Deployment
+
+on:
+    push:
+        branches:
+            - main
+
+permissions:
+    contents: read
+    actions: write
+
+jobs:
+    deploy:
+        name: deploy the dbt models
+        runs-on: ubuntu-latest
+
+        # 1. Set the working directory for the ENTIRE job automatically
+        defaults:
+            run:
+                working-directory: marketing_analytics_dbt
+
+        # Hoisted to job-level so every step inherits them automatically
+        env:
+            DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+            PROD_HTTP_PATH: ${{ secrets.PROD_HTTP_PATH }}
+            PROD_CATALOG: ${{ secrets.PROD_CATALOG }}
+            PROD_SCHEMA: ${{ secrets.PROD_SCHEMA }}
+            DATABRICKS_CLIENT_ID: ${{ secrets.PROD_CLIENT_ID }}
+            DATABRICKS_CLIENT_SECRET: ${{ secrets.PROD_CLIENT_SECRET }}
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+         
+            - name: Set up Python & uv package manager
+              uses: astral-sh/setup-uv@v5
+              with:
+                  python-version: 3.11
+                  enable-cache: true
+
+            - name: Install project dependencies
+              run: uv sync
+
+            - name: Test dbt connections
+              run: uv run dbt debug --target prod
+
+            - name: Install dbt dependencies
+              run: uv run dbt deps --target production
+
+            - name: Run  and test dbt models
+              run: uv run dbt build --target production --exclude tag:skip_prod --fail-fast
+            
+            - name: Generate dbt docs
+              run: uv run dbt docs generate --target production

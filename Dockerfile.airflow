@@ -1,0 +1,5 @@
+FROM apache/airflow:3.4.0
+
+RUN pip install apache-airflow-providers-airbyte
+
+RUN pip install apache-airflow-providers-docker

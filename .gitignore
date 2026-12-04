@@ -1,0 +1,15 @@
+
+target/
+dbt_packages/
+logs/
+.env
+profiles.yml
+.DS_Store
+Thumbs.db
+dbt_internal_packages/
+# Environment secrets and local files
+.env
+*.env
+airflow/dags/include/.env
+marketing_analytics_dbt/.env
+*.pem
