@@ -76,7 +76,11 @@ Specifically, the unified data model enables both technical and non-technical us
 
 
 ## 5. Data Sources & Description
-Raw paid advertising datasets for **Facebook Ads** and **Snapchat Ads** are synced from Google Drive into Databricks (`marketing_prod.raw`) with source freshness configured (`warn_after: 2 days`) and event timestamps tracked across fact and dimension tables.
+Raw paid advertising datasets for **Facebook Ads** and **Snapchat Ads** are synced from Google Drive into Databricks (`marketing_prod.raw`) via **Airbyte** using **Incremental | Append + Deduped** sync mode, with source freshness configured (`warn_after: 2 days`). Event timestamps are tracked across fact and dimension tables.
+
+### Ingestion & Deduplication Behaviour (Airbyte)
+* **Sync Mode (`Incremental | Append + Deduped`):** Airbyte incrementally pulls new/updated rows from Google Drive Excel sources, appends changes, and deduplicates records in the destination rather than doing a full overwrite every run.
+* **Primary Key & Composite Grain Keys:** Tables with a single primary key deduplicate on that primary key, while tables without a single primary key deduplicate using a **3-column composite grain**—`facebook_ads_stat` on `(ad_id, account_id, ad_date)` and `snapchat_ads_stat` on `(ad_detail_id, ad_date, country)` to identify each record uniquely.
 
 ### Facebook Ads (`facebook_ads` — `marketing_prod.raw`)
 
@@ -96,7 +100,6 @@ Raw paid advertising datasets for **Facebook Ads** and **Snapchat Ads** are sync
 | `ads` | `snapchat_ads_ad_history_new_ad_names` | `ad_detail_updated_at` | Ad history attributes (`ad_id`, `ad_group_id`, `ad_name`, `ad_detail_updated_at`) |
 | `adgroup` | `snapchat_ads_adgroup_history_new_ad_group_names` | `ad_group_updated_at` | Ad group history attributes (`surrogate_key`, `ad_group_id`, `campaign_id`, `ad_group_name`, `ad_group_updated_at`) |
 | `campaign` | `snapchat_ads_campaign_history_new_campaign_names` | *(not set)* | Campaign history attributes (`campaign_id`, `account_id`, `campaign_name`) |
-
 ---
 
 ## 6. Medallion Layers — stg / int / mart
@@ -135,3 +138,48 @@ The pipeline follows a Medallion architecture in Databricks (`stg` → `int` →
 * `marts__ads_performance` *(Incremental — `insert_overwrite`, partitioned by `ad_date`)* — Unions enriched Facebook and Snapchat ad performance records (`ads_stat_sk`, `ad_id`, `account_id`, `campaign_name`, `spend`, `impressions`, `clicks`, `currency`, `country` defaulted to `'N/A'` for Facebook, `ad_date`, `data_source`) at a unified grain of one row per `(ad_id, ad_date, country)`. Implements a **3-day rolling lookback** (`WHERE ad_date >= DATEADD(day, -3, (SELECT MAX(ad_date) FROM {{ this }}))`) to capture late-arriving ad platform metrics idempotently.
 * `facts__agg_campaign` *(Table)* — Aggregates campaign-level performance grouped by `campaign_name` and `currency`, computing `total_spend`, `total_impressions`, `total_clicks`, `ctr` (`SUM(clicks) / NULLIF(SUM(impressions), 0)`), `cpc` (`SUM(spend) / NULLIF(SUM(clicks), 0)`), and `cpm` (`(SUM(spend) / NULLIF(SUM(impressions), 0)) * 1000`).
 * `facts__agg_platform` *(Table)* — Aggregates platform-level performance grouped by `data_source` and `currency` with the same `total_spend`, `total_impressions`, `total_clicks`, `ctr`, `cpc`, and `cpm` KPIs.
+
+---
+
+
+## 7. Models, Macros & Packages
+
+### Models
+The dbt project organizes transformations into **17 models** across three layers (`staging`, `intermediate`, and `marts`), combining platform-specific standardization with unified cross-platform reporting:
+
+* **Staging (9 models — `view`):**
+  * **Facebook:** `stg_facebook__accounts`, `stg_facebook__adgroups`, `stg_facebook__ads`, `stg_facebook__campaigns`, `stg_facebook__ads_stats`
+  * **Snapchat:** `stg_snapchat__ads`, `stg_snapchat__adgroups`, `stg_snapchat__campaigns`, `stg_snapchat__ads_stats`
+* **Intermediate (4 models — `table`):**
+  * **Facebook:** `int_facebook__ads_stat` (cleaned daily ad metrics + `ads_stat_sk`), `int_facebook__ads_enriched` (account, campaign, ad group, and ad hierarchy)
+  * **Snapchat:** `int_snapchat__ads_stats` (cleaned country-level ad metrics + `ads_stat_sk` + standardized country names), `int_snapchat__ads_enriched` (deduplicated ad group history joined with ads and campaigns)
+* **Marts (3 models — `incremental` / `table`):**
+  * `marts__ads_performance` (`incremental`, `insert_overwrite` partitioned by `ad_date` with a 3-day lookback)
+  * `facts__agg_campaign` (`table`, campaign & currency rollups with `ctr`, `cpc`, and `cpm`)
+  * `facts__agg_platform` (`table`, platform & currency rollups with `ctr`, `cpc`, and `cpm`)
+
+### Macros
+* **`macros/generate_schema_name.sql`:** Overrides dbt's default schema-concatenation behavior (`<target_schema>_<custom_schema>`) so models with a custom schema (`staging`, `intermediate`, `mart`, `elementary`) write directly to that clean schema name (`custom_schema_name | trim`), while models without a custom schema fall back to `target.schema`. This keeps schema names deterministic across environments while isolating runs by target catalog/warehouse configuration.
+
+### Packages
+External dbt dependencies are managed in `packages.yml` (and pinned via `package-lock.yml`) and installed with `dbt deps`:
+
+* **`elementary-data/elementary` (`0.26.1`):** Captures run telemetry, test outcomes, and data observability artifacts for reporting and monitoring.
+* **`dbt-labs/dbt_utils` (`1.4.1`):** Provides reusable SQL/test utilities, including composite-key uniqueness checks (`dbt_utils.unique_combination_of_columns`).
+
+---
+
+## 8. Data Quality & Tests
+
+Data quality is enforced declaratively in YAML schema files across staging, intermediate, and mart models, paired with source freshness checks and Elementary observability artifacts:
+
+* **Source Freshness & Event Time:** Both `facebook_ads` and `snapchat_ads` sources define `freshness` (`warn_after: 2 days`) alongside `event_time` fields (`ad_date` and `*_updated_at` timestamps) to flag stale ingestion early.
+* **Primary Key & Referential Integrity Tests:**
+  * Staging models enforce `not_null` and `unique` on entity primary keys (`ad_id`, `account_id`, `adgroup_id`, `campaign_id`, `surrogate_key`) and `relationships` tests across foreign keys (`campaign_id`, `adgroup_id`, `account_id`, and `ad_detail_id` → `stg_snapchat__ads.ad_id`).
+  * Intermediate models enforce `not_null` on keys/dates/data sources, `unique` on dimension primary keys (`ad_id`), and `relationships` linking fact models to enriched dimension models.
+* **Composite Grain Uniqueness:**
+  * `int_facebook__ads_stat` tests `dbt_utils.unique_combination_of_columns` across `["ad_id", "account_id", "ad_date"]`.
+  * `int_snapchat__ads_stats` tests `dbt_utils.unique_combination_of_columns` across `["ad_id", "ad_date", "country"]`.
+* **Domain & Metric Contracts:**
+  * `ad_status` on Facebook ads is validated via `accepted_values` (`['ACTIVE', 'PAUSED', 'ARCHIVED', 'DELETED']`).
+  * Core fact and mart columns (`ad_id`, `spend`, `impressions`, `clicks`, `currency`, `ad_date`, `campaign_name`, `data_source`) enforce `not_null` constraints prior to downstream BI and analytical consumption.
