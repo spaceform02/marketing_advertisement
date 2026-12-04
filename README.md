@@ -72,6 +72,38 @@ Specifically, the unified data model enables both technical and non-technical us
 
 ## 4. Data Architecture
 
+┌────────────────────────────────────────────────────────────────────────────┐
+│                           APACHE AIRFLOW (Orchestrator)                    │
+│                                                                            │
+│  ┌──────────────────┐  Airbyte Operator   ┌────────────────────────────────┐ │
+│  │  Google Drive    │───(Triggers Sync)──►│            AIRBYTE             │ │
+│  │  (Excel Exports) │                   │  Extracts & loads to Lakehouse │ │
+│  └────────┬─────────┘                   └────────────────┬───────────────┘ │
+│           │                                              │                 │
+│           │                                      (Writes Raw Data)         │
+│           │                                              ▼                 │
+│           │                               ┌──────────────────────────────┐ │
+│           │                               │          DATABRICKS          │ │
+│           │                               │                              │ │
+│  ┌────────▼─────────┐                     │  ┌──────┐    dbt     ┌─────┐ │ │
+│  │  DockerOperator  │───(Executes SQL)───►│  │ Raw  │───────────►│ stg │ │ │
+│  │  (dbt Container) │                     │  └──────┘  (Compute)   └──┬──┘ │ │
+│  └──────────────────┘                     │                           ▼    │ │
+│                                           │                     ┌─────┐  │ │
+│                                           │                     │ int │  │ │
+│                                           │                     └──┬──┘  │ │
+│                                           │                        ▼     │ │
+│                                           │                     ┌──────┐ │ │
+│                                           │                     │ mart │ │ │
+│                                           │                     └───┬──┘ │ │
+│                                           └─────────────────────────┼────┘ │
+└─────────────────────────────────────────────────────────────────────┼──────┘
+                                                                      │
+                                                                      ▼
+                                                       ┌────────────────────────────┐
+                                                       │ Power BI, SQL & AI Agents  │
+                                                       └────────────────────────────┘
+
 ## 5. Data Sources & Description
 Raw paid advertising datasets for **Facebook Ads** and **Snapchat Ads** are synced from Google Drive into Databricks (`marketing_prod.raw`) with source freshness configured (`warn_after: 2 days`) and event timestamps tracked across fact and dimension tables.
 
