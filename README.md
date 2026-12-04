@@ -255,39 +255,77 @@ GitHub Actions automates validation on pull requests and deployment on pushes to
 
 ---
 
-## 15.
-.
-├── .github/
-│   └── workflows/
-│       ├── dbt_ci.yml              # Pull request CI validation (--target ci)
-│       └── dbt_prod.yml            # Production deployment on push to main (--target production)
-├── airflow/
-│   ├── config/
-│   │   └── airflow.cfg             # Airflow runtime configuration
-│   └── dags/
-│       └── project_dag.py          # Weekly DAG (AirbyteTriggerSyncOperator + DockerOperator)
-├── marketing_analytics_dbt/
-│   ├── analyses/                   # Ad-hoc analytical queries
-│   ├── edr_target/                 # Elementary observability outputs & HTML report
-│   ├── macros/
-│   │   └── generate_schema_name.sql # Custom schema routing across dev/ci/prod
-│   ├── models/
-│   │   ├── staging/
-│   │   │   ├── facebook/           # Facebook source & staging views + YAML tests
-│   │   │   └── snapchat/           # Snapchat source & staging views + YAML tests
-│   │   ├── intermediate/
-│   │   │   ├── facebook/           # Facebook deduplicated stats & enriched dimensions
-│   │   │   └── snapchat/           # Snapchat deduplicated stats, country mapping & enriched dims
-│   │   └── marts/                  # Incremental ads performance fact & campaign/platform marts
-│   ├── seeds/                      # Static reference data
-│   ├── snapshots/                  # SCD Type-2 snapshot definitions
-│   ├── tests/                      # Custom singular data tests
-│   ├── Dockerfile.dbt              # Python 3.11 + uv non-root dbt container image
-│   ├── dbt_project.yml             # Layer schemas, materializations & project config
-│   ├── packages.yml                # elementary-data/elementary & dbt-labs/dbt_utils
-│   ├── package-lock.yml            # Pinned dbt package versions
-│   ├── pyproject.toml              # Python project & dbt-databricks dependencies
-│   └── uv.lock                     # Locked Python dependency tree
-├── .gitignore                      # Excludes .env files, secrets, target/logs & caches
-├── Dockerfile.airflow              # Airflow 3.4.0 image with Airbyte & Docker providers
-└── docker-compose.yaml             # Local Airflow multi-container orchestration stack
+## 13. How to Reproduce (Setup)
+
+### Prerequisites
+* **Python 3.11+** and **`uv`** package manager (for local execution)
+* **Docker & Docker Compose** (for containerized Airflow & dbt execution)
+* **Databricks Workspace** with SQL Warehouse access and `marketing_prod.raw` populated via Airbyte
+* **Airbyte Instance** configured with Google Drive source and Databricks destination (`airbyte_default` connection in Airflow)
+
+---
+
+### Option A: Local Development Setup (`uv` + `dbt`)
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/spaceform02/marketing_advertisement.git
+   cd marketing_advertisement
+
+ 2. **Install uv (if not already installed)**:
+    * macOS / Linux
+      ```bash
+      curl -LsSf [https://astral.sh/uv/install.sh](https://astral.sh/uv/install.sh) | sh
+
+    * Windows (PowerShell)
+       ```bash
+       powershell -ExecutionPolicy ByPass -c "irm [https://astral.sh/uv/install.ps1](https://astral.sh/uv/install.ps1) | iex"
+
+3. **Install Python dependencies (dbt-databricks, Elementary CLI, etc.) from uv.lock**
+     ```bash
+     cd marketing_analytics_dbt
+     uv sync --frozen
+
+5. **Install dbt packages (elementary-data/elementary & dbt-labs/dbt_utils):**
+      ```bash
+       uv run dbt deps
+
+6. **Configure environment variables in a local .env file**
+      ```bash
+       DATABRICKS_HOST=<your-databricks-workspace-host>
+       DATABRICKS_PAT_TOKEN=<your-databricks-pat-token>
+       DEV_HTTP_PATH=<your-dev-sql-warehouse-http-path>
+       DEV_CATALOG=marketing_dev
+       DEV_SCHEMA=staging
+       DBT_TARGET=dev
+
+7. **Verify connection and run dbt models & tests:**
+      ```bash
+      uv run dbt debug
+      uv run dbt build
+
+
+### Option B: Containerized Setup (Docker + Airflow)
+
+1.  **Build the dbt Docker image (marketing_analytics)**
+    ```bash
+    docker build -t marketing_analytics -f marketing_analytics_dbt/Dockerfile.dbt marketing_analytics_dbt
+
+2.  **Build and start the Airflow orchestration stack:**
+     ```bash
+     docker build -t airflow_marketing -f Dockerfile.airflow .
+     docker compose -f docker-compose.yaml up -d --build
+
+3.  **Trigger the pipeline:**
+   * Open the Airflow UI at http://localhost:8080, verify the airbyte_default connection under Admin → Connections, and trigger marketing_analytics_dbt_dag.
+
+
+
+## 14. Security & Secrets
+
+* **Zero Secrets in Version Control:** `.gitignore` excludes `.env`, `.env.*`, credentials, and local artifacts so no Personal Access Tokens, client secrets, or host URLs are committed to GitHub.
+* **Environment-Isolated Authentication:**
+  * **Local & CI (`dev` / `ci`):** Authenticates via scoped `DATABRICKS_PAT_TOKEN` injected from local `.env` or GitHub Actions Encrypted Secrets.
+  * **Production (`dbt_prod.yml`):** Authenticates via Databricks Service Principal OAuth credentials (`DATABRICKS_CLIENT_ID` / `DATABRICKS_CLIENT_SECRET`) stored as GitHub Actions secrets (`PROD_CLIENT_ID` / `PROD_CLIENT_SECRET`), eliminating reliance on personal user tokens in production.
+* **Runtime Secret Injection in Airflow:** `airflow/dags/project_dag.py` dynamically filters `os.environ` (`DATABRICKS_*`) and passes credentials into `DockerOperator` containers at runtime rather than hardcoding secrets in DAG files or Docker images.
+* **Least-Privilege Container Execution:** `Dockerfile.dbt` switches to a dedicated non-root user (`babatunde`) instead of running dbt workloads as `root`.
