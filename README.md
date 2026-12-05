@@ -70,6 +70,9 @@ Specifically, the unified data model enables both technical and non-technical us
 
 ## 4. Data Architecture
 
+<img width="791" height="741" alt="marketing" src="https://github.com/user-attachments/assets/63a05d34-a287-40f2-9a5b-73f3b5d457dc" />
+
+
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
 │                           APACHE AIRFLOW (Orchestrator)                    │
