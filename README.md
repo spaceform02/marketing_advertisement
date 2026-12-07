@@ -26,6 +26,8 @@
 - [13. How to Reproduce (Setup)](#13-how-to-reproduce-setup)
 - [14. Security & Secrets](#14-security--secrets)
 - [15. Repository Structure](#15-repository-structure)
+- [16. Key Learning](#16-key-learning)
+- [17. Author](#17-author)
 
 ---
 
@@ -34,7 +36,7 @@ The Marketing department runs paid advertising campaigns across **Facebook Ads**
 
 * **Time-consuming analysis:** Marketers spend significant manual effort pulling exports from separate platforms and combining spreadsheets.
 * **No unified view:** Facebook and Snapchat structure and name their advertising data differently, making apples-to-apples cross-platform comparison difficult.
-* **Limited accessibility:** Campaign data remains siloed within the Marketing team rather than accessible across the organization.
+* **Limited accessibility:** Campaign data remains siloed within the Marketing team rather than accessible across the organisation.
 * **Poor reusability:** Other teams cannot easily reuse the advertising data for downstream reporting or analytical workflows.
 * **Limited data governance and visibility:** There is no centralized data model, documentation, lineage, or automated data quality monitoring.
 
@@ -180,6 +182,10 @@ The pipeline follows a Medallion architecture in Databricks (`stg` → `int` →
 * `facts__agg_platform` *(Table)* — Aggregates platform-level performance grouped by `data_source` and `currency` with the same `total_spend`, `total_impressions`, `total_clicks`, `ctr`, `cpc`, and `cpm` KPIs.
 
 ---
+## Data Lineage
+<img width="1352" height="785" alt="image" src="https://github.com/user-attachments/assets/b81df4b0-acd4-4b91-a932-3fac5e71c4f0" />
+
+---
 
 
 ## 7. Models, Macros & Packages
@@ -223,6 +229,10 @@ Data quality is enforced declaratively in YAML schema files across staging, inte
 * **Domain & Metric Contracts:**
   * `ad_status` on Facebook ads is validated via `accepted_values` (`['ACTIVE', 'PAUSED', 'ARCHIVED', 'DELETED']`).
   * Core fact and mart columns (`ad_id`, `spend`, `impressions`, `clicks`, `currency`, `ad_date`, `campaign_name`, `data_source`) enforce `not_null` constraints before downstream BI and analytical consumption.
+
+ ---
+### Test screenshot from Elementary
+  <img width="1244" height="873" alt="image" src="https://github.com/user-attachments/assets/abb7b9e1-fed7-40c8-ba3a-d350ee4bf73f" />
 
  ---
  
@@ -360,7 +370,7 @@ GitHub Actions automates validation on pull requests and deployment on pushes to
 3.  **Trigger the pipeline:**
    * Open the Airflow UI at http://localhost:8080, verify the airbyte_default connection under Admin → Connections, and trigger marketing_analytics_dbt_dag.
 
-
+---
 
 ## 14. Security & Secrets
 
@@ -371,6 +381,7 @@ GitHub Actions automates validation on pull requests and deployment on pushes to
 * **Runtime Secret Injection in Airflow:** `airflow/dags/project_dag.py` dynamically filters `os.environ` (`DATABRICKS_*`) and passes credentials into `DockerOperator` containers at runtime rather than hardcoding secrets in DAG files or Docker images.
 * **Least-Privilege Container Execution:** `Dockerfile.dbt` switches to a dedicated non-root user (`babatunde`) instead of running dbt workloads as `root`.
 
+---
 
 ## 15. Repository Structure
 
@@ -411,3 +422,20 @@ GitHub Actions automates validation on pull requests and deployment on pushes to
 ├── Dockerfile.airflow               # Airflow 3.4.0 image with Airbyte & Docker providers
 └── docker-compose.yaml              # Local Airflow multi-container orchestration stack
 ```
+
+---
+## 16. Key Learning
+- End-to-End ELT & Separation of Concerns
+- Multi-Layer Idempotency & Late-Data Handling
+- Cross-Platform Data Modelling (Medallion Architecture)
+- Automated Data Quality & Observability
+- Containerized & Reproducible Execution
+- Environment Isolation & CI/CD Governance
+- Defensive Engineering
+- Apache Airflow Orchestration
+- Docker Containerization
+
+---
+## 17. Author
+**Babatunde Olawale John**
+* 📧 **Email:** johnbabatunde1994@gmail.com
